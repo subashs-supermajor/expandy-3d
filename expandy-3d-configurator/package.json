@@ -1,0 +1,40 @@
+{
+  "name": "expandy-3d-configurator",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "EXPANDY Shower Curtain Liner System - 3D product configurator (React + Three.js), built for Shopify theme integration.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:shopify": "vite build --mode shopify",
+    "preview": "vite preview",
+    "model:build": "node scripts/build-model.mjs",
+    "model:bathroom": "node scripts/build-bathroom.mjs",
+    "android:sync": "vite build && cap sync android",
+    "android:apk": "npm run android:sync && cd android && gradlew.bat assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "lucide-react": "^1.86.0",
+    "postprocessing": "^6.39.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@vitejs/plugin-react": "^6.3.1",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.1"
+  }
+}

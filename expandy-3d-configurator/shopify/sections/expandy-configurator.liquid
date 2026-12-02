@@ -1,0 +1,109 @@
+{%- comment -%}
+  EXPANDY 3D Configurator section.
+
+  Requires these files in the theme's /assets folder (from `npm run build:shopify`):
+    expandy-configurator.js
+    expandy-configurator.css
+    expandy-inter-latin.woff2
+  Optional pattern textures (same file names as src/data/patterns.js), e.g. dotted-sage.jpg
+
+  Add this section to the product template (Customize > Product page > Add section).
+{%- endcomment -%}
+
+{{ 'expandy-configurator.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign texture_probe = 'expandy-configurator.css' | asset_url
+  assign textures_base = texture_probe | split: 'expandy-configurator.css' | first
+-%}
+
+<div class="expandy-configurator-section page-width" style="--ex-sticky-top: {{ section.settings.sticky_offset }}px;">
+  <div data-expandy-configurator>
+    <script type="application/json" data-expandy-config>
+      {
+        "mode": "shopify",
+        "product": {{ product | json }},
+        "modelUrl": {{ section.settings.model_url | json }},
+        "modelAvailable": {% if section.settings.model_url != blank %}true{% else %}false{% endif %},
+        "dracoDecoderPath": {{ section.settings.draco_path | default: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/' | json }},
+        "texturesBaseUrl": {{ textures_base | json }},
+        "textureFiles": {% if section.settings.textures_uploaded %}true{% else %}[]{% endif %},
+        "schematicPreview": {{ section.settings.schematic_preview | json }},
+        "showHeader": false,
+        "loadFont": {{ section.settings.load_font | json }},
+        "currency": {{ cart.currency.iso_code | json }},
+        "locale": {{ request.locale.iso_code | json }},
+        "routes": {
+          "root": {{ routes.root_url | json }},
+          "cart": {{ routes.cart_url | json }}
+        },
+        "afterAdd": {{ section.settings.after_add | json }}
+      }
+    </script>
+  </div>
+</div>
+
+<script type="module" src="{{ 'expandy-configurator.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "EXPANDY 3D configurator",
+  "tag": "section",
+  "class": "section-expandy-configurator",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "model_url",
+      "label": "GLB model URL",
+      "info": "Upload expandy-bathroom.glb in Content > Files and paste its URL. Leave empty to show \"3D model will be available soon.\""
+    },
+    {
+      "type": "checkbox",
+      "id": "textures_uploaded",
+      "label": "Pattern textures are uploaded to theme assets",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "schematic_preview",
+      "label": "Show the built-in model while the GLB is missing",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "load_font",
+      "label": "Use Inter font (off = theme font)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "after_add",
+      "label": "After adding to cart",
+      "options": [
+        { "value": "drawer", "label": "Open cart drawer (if the theme has one)" },
+        { "value": "notification", "label": "Show configurator notification" },
+        { "value": "redirect", "label": "Go to cart page" }
+      ],
+      "default": "drawer"
+    },
+    {
+      "type": "range",
+      "id": "sticky_offset",
+      "label": "Sticky viewer top offset",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "text",
+      "id": "draco_path",
+      "label": "Draco decoder path (optional)",
+      "info": "Only needed for Draco-compressed GLBs under a strict CSP."
+    }
+  ],
+  "presets": [{ "name": "EXPANDY 3D configurator" }]
+}
+{% endschema %}

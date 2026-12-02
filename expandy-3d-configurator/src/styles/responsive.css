@@ -1,0 +1,292 @@
+/* Laptop */
+@media (max-width: 1280px) {
+  .ex-root {
+    --ex-panel-w: 420px;
+  }
+
+  .ex-panel {
+    padding: 32px 28px 44px;
+  }
+}
+
+/* Tablet landscape */
+@media (max-width: 1080px) {
+  .ex-root {
+    --ex-panel-w: 380px;
+  }
+
+  .ex-title {
+    font-size: 30px;
+  }
+
+  .ex-panel {
+    padding: 28px 24px 44px;
+  }
+
+}
+
+/* Tablet portrait and phones: viewer first, configuration below */
+@media (max-width: 900px) {
+  .ex-root {
+    --ex-header-h: 56px;
+  }
+
+  .ex-header__inner {
+    padding: 0 16px;
+  }
+
+  .ex-layout,
+  .ex-root--embedded .ex-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .ex-layout__viewer,
+  .ex-root--embedded .ex-layout__viewer {
+    position: relative;
+    top: auto;
+    height: min(62vh, 620px);
+    height: min(62svh, 620px);
+    min-height: 340px;
+    padding: 12px 12px 0;
+  }
+
+  .ex-root--embedded .ex-layout__viewer {
+    padding: 0;
+  }
+
+  .ex-panel {
+    padding: 24px 20px 120px;
+    gap: 26px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .ex-root--embedded .ex-panel {
+    padding: 20px 0 110px;
+  }
+
+
+  .ex-viewer-controls {
+    right: 12px;
+    top: 12px;
+  }
+
+  .ex-viewer-caption {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  .ex-viewer-notice {
+    top: 12px;
+  }
+
+  /* Sticky buy bar */
+  .ex-buybar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(250, 248, 245, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--ex-line);
+    transform: translateY(105%);
+    transition: transform 0.35s var(--ex-ease);
+  }
+
+  .ex-buybar.is-visible {
+    transform: none;
+  }
+
+  .ex-buybar__info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .ex-buybar__price {
+    font-size: 17px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .ex-buybar__config {
+    font-size: 12px;
+    color: var(--ex-ink-3);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .ex-buybar .ex-atc {
+    flex: none;
+  }
+
+  /* Toast sits above the buy bar */
+  .ex-toast,
+  .ex-root--embedded .ex-toast {
+    top: auto;
+    right: 16px;
+    left: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    width: auto;
+    max-width: none;
+  }
+}
+
+/* Phones */
+@media (max-width: 560px) {
+  .ex-header__label,
+  .ex-header__divider {
+    display: none;
+  }
+
+  .ex-badge {
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+
+  .ex-layout__viewer {
+    height: min(58vh, 520px);
+    height: min(58svh, 520px);
+    padding: 8px 8px 0;
+  }
+
+  .ex-viewer {
+    border-radius: var(--ex-radius);
+  }
+
+  .ex-title {
+    font-size: 28px;
+  }
+
+
+  .ex-panel {
+    padding: 22px 16px 112px;
+  }
+
+
+
+
+
+
+
+
+
+  .ex-pattern-disabled {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ex-viewer-hint {
+    left: 12px;
+    bottom: 14px;
+    transform: none;
+    font-size: 12px;
+  }
+
+  .ex-viewer-hint.is-hidden {
+    transform: translateY(6px);
+  }
+
+  .ex-viewer-hint__long {
+    display: none;
+  }
+
+  .ex-viewer-caption {
+    display: none;
+  }
+
+  .ex-views {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    justify-content: space-between;
+  }
+
+  .ex-views__btn {
+    flex: 1;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .ex-pano__badge {
+    display: none;
+  }
+
+  .ex-pano__bar {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ex-pano__spots {
+    justify-content: space-between;
+  }
+
+  .ex-pano__spot {
+    flex: 1;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .ex-pano__download {
+    justify-content: center;
+  }
+
+  .ex-viewer-notice {
+    left: 10px;
+    right: auto;
+    top: 56px;
+    transform: none;
+    max-width: calc(100% - 20px);
+    padding: 7px 12px 7px 10px;
+    align-items: center;
+  }
+
+  .ex-viewer-notice__title {
+    font-size: 12.5px;
+  }
+
+  .ex-viewer-notice__text {
+    display: none;
+  }
+
+  .ex-viewer-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ex-atc__button {
+    height: 52px;
+  }
+}
+
+/* Very narrow phones: 4 pattern columns */
+@media (max-width: 360px) {
+  .ex-pattern-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ex-gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ex-shot__nav {
+    width: 34px;
+    height: 34px;
+  }
+  .ex-shot__apply {
+    padding: 0 12px;
+  }
+}

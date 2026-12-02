@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">EXPANDY</string>
+    <string name="title_activity_main">EXPANDY</string>
+    <string name="package_name">com.expandy.configurator</string>
+    <string name="custom_url_scheme">com.expandy.configurator</string>
+</resources>
