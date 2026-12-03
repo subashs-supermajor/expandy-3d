@@ -3,7 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { GALLERY_ENTRIES } from '../data/gallery.js'
 
 export function renderUrl(runtimeConfig, name, thumb = false) {
-  return `${runtimeConfig.rendersBaseUrl}${thumb ? 'thumbs/' : ''}${name}.webp`
+  return `${thumb ? runtimeConfig.rendersThumbsUrl : runtimeConfig.rendersBaseUrl}${name}.webp`
 }
 
 function isAvailable(runtimeConfig, name) {
@@ -67,7 +67,8 @@ export function ImageGallery({ runtimeConfig, selection, activeName, onOpen }) {
               aria-label={`${e.title}, ${e.subtitle}: view image`}
             >
               <span className="ex-gallery__thumb">
-                <img src={renderUrl(runtimeConfig, e.name, true)} alt="" loading="lazy" decoding="async" width="480" height="300" />
+                <img src={renderUrl(runtimeConfig, e.name, true)} alt="" loading="lazy" decoding="async" width="480" height="300"
+                  onError={(ev) => { const li = ev.currentTarget.closest('li'); if (li) li.hidden = true }} />
               </span>
             </button>
           </li>

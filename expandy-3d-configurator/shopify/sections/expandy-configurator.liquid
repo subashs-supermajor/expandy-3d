@@ -4,7 +4,6 @@
   Requires these files in the theme's /assets folder (from `npm run build:shopify`):
     expandy-configurator.js
     expandy-configurator.css
-    expandy-inter-latin.woff2
   Optional pattern textures (same file names as src/data/patterns.js), e.g. dotted-sage.jpg
 
   Add this section to the product template (Customize > Product page > Add section).
@@ -28,6 +27,10 @@
         "dracoDecoderPath": {{ section.settings.draco_path | default: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/' | json }},
         "texturesBaseUrl": {{ textures_base | json }},
         "textureFiles": {% if section.settings.textures_uploaded %}true{% else %}[]{% endif %},
+        {%- if section.settings.renders_base_url != blank %}
+        "rendersBaseUrl": {{ section.settings.renders_base_url | json }},
+        "renderFiles": true,
+        {%- endif %}
         "schematicPreview": {{ section.settings.schematic_preview | json }},
         "showHeader": false,
         "loadFont": {{ section.settings.load_font | json }},
@@ -63,6 +66,12 @@
       "id": "textures_uploaded",
       "label": "Pattern textures are uploaded to theme assets",
       "default": false
+    },
+    {
+      "type": "text",
+      "id": "renders_base_url",
+      "label": "Gallery images folder URL",
+      "info": "Folder holding the 62 <name>.webp images and thumbs/<name>.webp (public/renders). Leave empty to hide the image strip."
     },
     {
       "type": "checkbox",

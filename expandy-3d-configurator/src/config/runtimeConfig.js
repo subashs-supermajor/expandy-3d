@@ -37,6 +37,8 @@ const DEFAULTS = {
    * local asset manifest; Shopify: true (all uploaded) or a list of names.
    */
   rendersBaseUrl: `${BASE}renders/`,
+  /** Thumbnails: `<rendersThumbsUrl><name>.webp`. null = `<rendersBaseUrl>thumbs/`. May be a file-name prefix, not only a folder. */
+  rendersThumbsUrl: null,
   renderFiles: null,
 
   /** Folder holding the pattern texture files named in src/data/patterns.js. */
@@ -176,11 +178,15 @@ export function readRuntimeConfig(element) {
   // Gallery renders available -> a Set of file names (or 'all').
   if (config.renderFiles === true) config.availableRenders = 'all'
   else if (Array.isArray(config.renderFiles)) config.availableRenders = new Set(config.renderFiles)
-  else if (isDefaultLocalPath(config.rendersBaseUrl, 'renders/')) {
+  // The bundled renders/ folder exists only in the standalone site and the app,
+  // never next to the Shopify bundle: there, renderFiles must be set.
+  else if (import.meta.env.MODE !== 'shopify' && isDefaultLocalPath(config.rendersBaseUrl, 'renders/')) {
     const thumbs = new Set(assetManifest.renderThumbs ?? [])
     config.availableRenders = new Set((assetManifest.renders ?? []).filter((f) => thumbs.has(f)))
   } else config.availableRenders = new Set()
-  if (!config.rendersBaseUrl.endsWith('/')) config.rendersBaseUrl += '/'
+  // A folder URL gets its slash; a file-name prefix (".../expandy-render-") is kept as is.
+  if (!/[/-]$/.test(config.rendersBaseUrl)) config.rendersBaseUrl += '/'
+  if (!config.rendersThumbsUrl) config.rendersThumbsUrl = `${config.rendersBaseUrl}thumbs/`
 
   if (!config.texturesBaseUrl.endsWith('/')) config.texturesBaseUrl += '/'
   if (!config.routes.root.endsWith('/')) config.routes.root += '/'

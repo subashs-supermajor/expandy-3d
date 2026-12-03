@@ -10,17 +10,31 @@ import expandyAssetManifest from './vite-plugins/assetManifest.js'
  *                                              /assets folder:
  *                                                expandy-configurator.js
  *                                                expandy-configurator.css
- *                                                expandy-inter-latin.woff2
+ *                                              (no font file: it uses Inter, Arial, sans-serif)
  *
  * `base: './'` keeps every asset URL relative to the JS/CSS file, so the bundle
  * works from Shopify's CDN without knowing the store URL.
  */
+/**
+ * Shopify build: no bundled font (it uses Inter, Arial, sans-serif). The font
+ * import in src/styles/fonts.js becomes an empty URL, so no .woff2 is written.
+ */
+function noBundledFont() {
+  const ID = '\0expandy-no-font'
+  return {
+    name: 'expandy-no-bundled-font',
+    enforce: 'pre',
+    resolveId: (source) => (/\.woff2\?url$/.test(source) ? ID : null),
+    load: (id) => (id === ID ? 'export default ""' : null),
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const shopify = mode === 'shopify'
 
   return {
     base: './',
-    plugins: [react(), expandyAssetManifest()],
+    plugins: [react(), expandyAssetManifest(), shopify && noBundledFont()],
     server: { port: 5173 },
     build: shopify
       ? {
@@ -41,7 +55,6 @@ export default defineConfig(({ mode }) => {
               assetFileNames: (info) => {
                 const name = info.names?.[0] ?? info.name ?? ''
                 if (name.endsWith('.css')) return 'expandy-configurator.css'
-                if (name.endsWith('.woff2')) return 'expandy-inter-latin.woff2'
                 return 'expandy-[name][extname]'
               },
             },

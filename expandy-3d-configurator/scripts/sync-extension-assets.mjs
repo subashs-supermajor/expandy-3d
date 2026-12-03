@@ -16,7 +16,7 @@ const projectRoot = path.resolve(here, '..')
 const sourceDir = path.join(projectRoot, 'dist-shopify')
 const targetDir = path.resolve(projectRoot, '..', 'expandy-shopify-app', 'extensions', 'expandy-configurator', 'assets')
 
-const FILES = ['expandy-configurator.js', 'expandy-configurator.css', 'expandy-inter-latin.woff2']
+const FILES = ['expandy-configurator.js', 'expandy-configurator.css']
 
 if (!fs.existsSync(sourceDir)) {
   console.error(`[sync-extension-assets] ${sourceDir} does not exist. Run "npm run build:shopify" first.`)
@@ -34,3 +34,22 @@ for (const name of FILES) {
   fs.copyFileSync(from, path.join(targetDir, name))
   console.log(`[sync-extension-assets] Copied ${name} -> ${path.relative(projectRoot, targetDir)}`)
 }
+
+// Gallery images (public/renders). Extension assets are one flat folder, so
+// they go in as expandy-render-<name>.webp and expandy-thumb-<name>.webp; the
+// app block points rendersBaseUrl / rendersThumbsUrl at those prefixes.
+const rendersDir = path.join(projectRoot, 'public', 'renders')
+const webp = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.webp')) : [])
+for (const f of fs.readdirSync(targetDir)) {
+  if (/^expandy-(render|thumb)-.*\.webp$/.test(f)) fs.rmSync(path.join(targetDir, f))
+}
+const fulls = webp(rendersDir)
+const thumbs = new Set(webp(path.join(rendersDir, 'thumbs')))
+let copied = 0
+for (const f of fulls) {
+  if (!thumbs.has(f)) continue
+  fs.copyFileSync(path.join(rendersDir, f), path.join(targetDir, `expandy-render-${f}`))
+  fs.copyFileSync(path.join(rendersDir, 'thumbs', f), path.join(targetDir, `expandy-thumb-${f}`))
+  copied++
+}
+console.log(`[sync-extension-assets] Copied ${copied} gallery images (+ thumbnails)`)

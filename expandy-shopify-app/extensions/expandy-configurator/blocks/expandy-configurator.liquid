@@ -11,7 +11,7 @@
   settings, ported from `section.settings` to `block.settings` and from a
   theme section to an app block (`target: "content"`).
 
-  The three asset files below (expandy-configurator.js/css + font) are
+  The two asset files below (expandy-configurator.js/css) are
   copied into this extension's assets/ folder by
   `npm run build:extension` in expandy-3d-configurator/ - see
   expandy-3d-configurator/scripts/sync-extension-assets.mjs. Never edit the
@@ -36,6 +36,9 @@
         "dracoDecoderPath": {{ block.settings.draco_path | default: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/' | json }},
         "texturesBaseUrl": {{ textures_base | json }},
         "textureFiles": {% if block.settings.textures_uploaded %}true{% else %}[]{% endif %},
+        "rendersBaseUrl": {{ textures_base | append: 'expandy-render-' | json }},
+        "rendersThumbsUrl": {{ textures_base | append: 'expandy-thumb-' | json }},
+        "renderFiles": {% if block.settings.show_gallery %}true{% else %}[]{% endif %},
         "schematicPreview": {{ block.settings.schematic_preview | json }},
         "showHeader": false,
         "loadFont": {{ block.settings.load_font | json }},
@@ -71,6 +74,13 @@
       "id": "textures_uploaded",
       "label": "Pattern textures are uploaded to theme assets",
       "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gallery",
+      "label": "Show the curtain image strip",
+      "info": "The 62 gallery images ship inside this app (expandy-render-*.webp).",
+      "default": true
     },
     {
       "type": "checkbox",

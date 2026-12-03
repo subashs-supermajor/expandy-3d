@@ -254,15 +254,16 @@ The output in `dist-shopify/` has fixed file names (no hashes) and only relative
 ```
 expandy-configurator.js     (~1.35 MB, ~380 KB gzipped: React + Three.js)
 expandy-configurator.css
-expandy-inter-latin.woff2
 ```
+
+There is no font file: on Shopify the configurator uses `Inter, Arial, sans-serif` (the store's Inter if it has one, otherwise Arial). The standalone site and the Android app bundle Inter.
 
 ### 8.2 Copy them into the theme
 
 Use a **development theme** or a duplicate of the live theme.
 
-- **Shopify CLI:** copy the three files into the theme's `assets/` folder, copy `shopify/sections/expandy-configurator.liquid` into `sections/`, then `shopify theme dev` (or `shopify theme push --unpublished`).
-- **Admin code editor:** *Online Store → Themes → … → Edit code*. Upload the three files under **Assets**, then create a section `expandy-configurator.liquid` and paste the file contents.
+- **Shopify CLI:** copy the two files into the theme's `assets/` folder, copy `shopify/sections/expandy-configurator.liquid` into `sections/`, then `shopify theme dev` (or `shopify theme push --unpublished`).
+- **Admin code editor:** *Online Store → Themes → … → Edit code*. Upload the two files under **Assets**, then create a section `expandy-configurator.liquid` and paste the file contents.
 
 Pattern textures (optional): upload them to **Assets** with the same file names, then tick *Pattern textures are uploaded* in the section settings.
 
@@ -336,7 +337,7 @@ The script can be loaded once per page. It mounts every `[data-expandy-configura
 
 ### 8.8 Recommended alternative: install as a theme app extension
 
-Sections 8.1–8.7 describe the **manual** route: copy three built files and a Liquid section into the theme's own code. There is also an **app route** that needs no manual copying and is versioned/CDN-hosted by Shopify: `../expandy-shopify-app/` (a sibling folder to this project) is a Shopify app whose only extension is a **theme app extension** wrapping this same configurator as an app block.
+Sections 8.1–8.7 describe the **manual** route: copy two built files and a Liquid section into the theme's own code. There is also an **app route** that needs no manual copying and is versioned/CDN-hosted by Shopify: `../expandy-shopify-app/` (a sibling folder to this project) is a Shopify app whose only extension is a **theme app extension** wrapping this same configurator as an app block.
 
 It reuses this project's build and the same runtime config contract (`src/config/runtimeConfig.js`) — no code in `src/` is duplicated or rebuilt for it.
 
@@ -344,7 +345,7 @@ It reuses this project's build and the same runtime config contract (`src/config
    ```bash
    npm run build:extension
    ```
-   This runs `vite build --mode shopify` (same as 8.1) and then `scripts/sync-extension-assets.mjs`, which copies the three files into `../expandy-shopify-app/extensions/expandy-configurator/assets/`.
+   This runs `vite build --mode shopify` (same as 8.1) and then `scripts/sync-extension-assets.mjs`, which copies the two files into `../expandy-shopify-app/extensions/expandy-configurator/assets/`.
 2. **From `../expandy-shopify-app/`**, with the [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) installed and logged in (`shopify auth login`):
    ```bash
    npm run dev      # shopify app dev — links/creates the app on first run, previews on a dev store
