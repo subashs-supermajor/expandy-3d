@@ -1,0 +1,116 @@
+{%- comment -%}
+  EXPANDY 3D Configurator - app block.
+
+  Ships inside the EXPANDY Shopify app. No files need to be copied into the
+  theme: add it from the theme editor (Product template -> Add block ->
+  Apps -> EXPANDY 3D configurator).
+
+  This mirrors ../../../expandy-3d-configurator/shopify/sections/expandy-configurator.liquid
+  (the hand-copied theme-section version of the same integration, kept for
+  merchants who don't want to install the app) - same JSON config block and
+  settings, ported from `section.settings` to `block.settings` and from a
+  theme section to an app block (`target: "content"`).
+
+  The three asset files below (expandy-configurator.js/css + font) are
+  copied into this extension's assets/ folder by
+  `npm run build:extension` in expandy-3d-configurator/ - see
+  expandy-3d-configurator/scripts/sync-extension-assets.mjs. Never edit the
+  files in assets/ by hand; rebuild and re-sync instead.
+{%- endcomment -%}
+
+{{ 'expandy-configurator.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign texture_probe = 'expandy-configurator.css' | asset_url
+  assign textures_base = texture_probe | split: 'expandy-configurator.css' | first
+-%}
+
+<div class="expandy-configurator-block page-width" style="--ex-sticky-top: {{ block.settings.sticky_offset }}px;" {{ block.shopify_attributes }}>
+  <div data-expandy-configurator>
+    <script type="application/json" data-expandy-config>
+      {
+        "mode": "shopify",
+        "product": {{ product | json }},
+        "modelUrl": {{ block.settings.model_url | json }},
+        "modelAvailable": {% if block.settings.model_url != blank %}true{% else %}false{% endif %},
+        "dracoDecoderPath": {{ block.settings.draco_path | default: 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/' | json }},
+        "texturesBaseUrl": {{ textures_base | json }},
+        "textureFiles": {% if block.settings.textures_uploaded %}true{% else %}[]{% endif %},
+        "schematicPreview": {{ block.settings.schematic_preview | json }},
+        "showHeader": false,
+        "loadFont": {{ block.settings.load_font | json }},
+        "currency": {{ cart.currency.iso_code | json }},
+        "locale": {{ request.locale.iso_code | json }},
+        "routes": {
+          "root": {{ routes.root_url | json }},
+          "cart": {{ routes.cart_url | json }}
+        },
+        "afterAdd": {{ block.settings.after_add | json }}
+      }
+    </script>
+  </div>
+</div>
+
+<script type="module" src="{{ 'expandy-configurator.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "EXPANDY 3D configurator",
+  "target": "content",
+  "class": "expandy-configurator-app-block",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    {
+      "type": "text",
+      "id": "model_url",
+      "label": "GLB model URL",
+      "info": "Upload expandy-bathroom.glb in Content > Files and paste its URL. Leave empty to show \"3D model will be available soon.\""
+    },
+    {
+      "type": "checkbox",
+      "id": "textures_uploaded",
+      "label": "Pattern textures are uploaded to theme assets",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "schematic_preview",
+      "label": "Show the built-in model while the GLB is missing",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "load_font",
+      "label": "Use Inter font (off = theme font)",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "after_add",
+      "label": "After adding to cart",
+      "options": [
+        { "value": "drawer", "label": "Open cart drawer (if the theme has one)" },
+        { "value": "notification", "label": "Show configurator notification" },
+        { "value": "redirect", "label": "Go to cart page" }
+      ],
+      "default": "drawer"
+    },
+    {
+      "type": "range",
+      "id": "sticky_offset",
+      "label": "Sticky viewer top offset",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "text",
+      "id": "draco_path",
+      "label": "Draco decoder path (optional)",
+      "info": "Only needed for Draco-compressed GLBs under a strict CSP."
+    }
+  ]
+}
+{% endschema %}

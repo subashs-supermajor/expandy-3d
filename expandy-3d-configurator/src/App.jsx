@@ -39,12 +39,23 @@ export default function App({ config }) {
 
   const money = useMemo(() => ({ currency: config.currency, locale: config.locale }), [config.currency, config.locale])
 
-  const { resolution, summary, price } = configurator
+  const { resolution, summary, price, selection } = configurator
+  const properties = useMemo(
+    () => ({
+      Color: summary.color,
+      'Curtain Style': summary.curtainStyle,
+      Pattern: summary.pattern,
+      // Leading underscore: Shopify keeps this on the line item for the
+      // admin order view but hides it from the customer-facing cart/checkout.
+      _configuratorSelection: `${selection.color}/${selection.curtainStyle}/${selection.patternId}`,
+    }),
+    [summary, selection],
+  )
   const { add } = cart
   const onAdd = useCallback(() => {
     if (resolution.status !== 'ok') return
-    add({ variant: resolution.variant, summary, price })
-  }, [add, resolution, summary, price])
+    add({ variant: resolution.variant, summary, price, properties })
+  }, [add, resolution, summary, price, properties])
 
   // Product data failures block the cart but never the viewer or the options.
   const effectiveConfigurator =

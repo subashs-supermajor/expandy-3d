@@ -107,13 +107,15 @@ function createShopifyCart(config) {
     mode: 'shopify',
     root,
 
-    async add({ variant, quantity = 1 }) {
+    async add({ variant, quantity = 1, properties }) {
       if (!variant?.id || isMockId(variant.id)) {
         throw new CartError('No valid Shopify variant matches this configuration, so it was not added.')
       }
 
       const themeUI = config.afterAdd === 'drawer' ? findThemeCartUI() : null
-      const body = { items: [{ id: Number(variant.id) || variant.id, quantity }] }
+      const item = { id: Number(variant.id) || variant.id, quantity }
+      if (properties && Object.keys(properties).length) item.properties = properties
+      const body = { items: [item] }
       if (themeUI) {
         body.sections = themeUI.getSectionsToRender().map((s) => s.id)
         body.sections_url = window.location.pathname

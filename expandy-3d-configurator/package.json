@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:shopify": "vite build --mode shopify",
+    "build:extension": "vite build --mode shopify && node scripts/sync-extension-assets.mjs",
     "preview": "vite preview",
     "model:build": "node scripts/build-model.mjs",
     "model:bathroom": "node scripts/build-bathroom.mjs",
@@ -36,5 +37,8 @@
     "meshoptimizer": "^1.3.0",
     "sharp": "^0.35.6",
     "vite": "^8.4.1"
+  },
+  "overrides": {
+    "tar": "^8.0.2"
   }
 }

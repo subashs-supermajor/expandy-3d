@@ -16,13 +16,13 @@ export function useCart(config) {
   const resetTimer = useRef(null)
 
   const add = useCallback(
-    async ({ variant, summary, price }) => {
+    async ({ variant, summary, price, properties }) => {
       if (status === 'adding') return
       clearTimeout(resetTimer.current)
       setStatus('adding')
       setError(null)
       try {
-        const result = await service.add({ variant, quantity: 1, summary, price })
+        const result = await service.add({ variant, quantity: 1, summary, price, properties })
         if (service.mode === 'mock') setMockCart(result.cart)
         if (result.itemCount != null) setItemCount(result.itemCount)
         setStatus('added')
